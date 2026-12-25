@@ -58,7 +58,7 @@ struct SecondaryLink: View {
             Text(title).font(.system(size: size, weight: .medium)).foregroundStyle(Onb.secondary)
                 .padding(.horizontal, backed ? 16 : 0)
                 .frame(height: backed ? height - 4 : nil)
-                .background { if backed { Capsule().fill(Onb.glowBacking) } }
+                .background { if backed { GlowGlass() } }
                 .overlay { if backed { Capsule().strokeBorder(Color.white.opacity(0.12)) } }
                 .frame(maxWidth: fill ? .infinity : nil, alignment: fill ? .center : .leading)
                 .frame(height: height).contentShape(Rectangle())

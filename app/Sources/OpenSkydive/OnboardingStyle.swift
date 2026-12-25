@@ -98,9 +98,11 @@ struct OnbPrimaryButton: View {
             .padding(.horizontal, 32)
             .frame(maxWidth: wide ? .infinity : nil)
             .frame(height: 54)
-            .background(Capsule().fill(enabled
-                ? AnyShapeStyle(Onb.accent)
-                : AnyShapeStyle(onGlow ? Onb.glowBacking : Color.white.opacity(0.1))))
+            .background {
+                if !enabled && onGlow { GlowGlass() } else {
+                    Capsule().fill(enabled ? AnyShapeStyle(Onb.accent) : AnyShapeStyle(Color.white.opacity(0.1)))
+                }
+            }
             .overlay(Capsule().strokeBorder(Color.white.opacity(enabled ? 0.28 : (onGlow ? 0.16 : 0.12)), lineWidth: 1))
             .shadow(color: Onb.accent.opacity(enabled ? 0.4 : 0), radius: 18, y: 6)
             .contentShape(Capsule())
@@ -169,5 +171,12 @@ struct OnbHeader: View {
             }
             Spacer(minLength: 0)
         }
+    }
+}
+
+/// Option B: smoked glass instead of the opaque backing: the glow behind is blurred and darkened, not hidden.
+struct GlowGlass: View {
+    var body: some View {
+        Capsule().fill(.ultraThinMaterial).overlay(Capsule().fill(Color.black.opacity(0.5)))
     }
 }
